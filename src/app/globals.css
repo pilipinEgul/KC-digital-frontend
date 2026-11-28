@@ -4,50 +4,189 @@
 
 @layer base {
   :root {
-    /* Modern, crisp light mode — clean canvas, vivid KC purple identity. */
-    --background: 260 33% 99%;
-    --foreground: 260 25% 12%;
+    /* Layer 1 — Public Marketing: deep-plum editorial canvas, royal-blue CTA,
+       amber highlight. Single source of truth; portals re-skin via `.theme-*`
+       (see below), which override only accent + radius so dark mode still works. */
+    --background: 223 70% 99%;
+    --foreground: 221 39% 11%;
 
     --card: 0 0% 100%;
-    --card-foreground: 260 25% 12%;
+    --card-foreground: 221 39% 11%;
 
-    --muted: 260 24% 96%;
-    --muted-foreground: 260 8% 45%;
+    --muted: 223 70% 96%;
+    --muted-foreground: 221 14% 45%;
 
-    --border: 260 16% 91%;
-    --input: 260 16% 91%;
-    --ring: 262 90% 60%;
+    --border: 223 30% 91%;
+    --input: 223 30% 91%;
+    --ring: 219 93% 52%;
 
-    /* KC brand accent — a single source of truth. Re-skin the whole platform here.
-       Primary: vivid violet. Partner: magenta (energetic gradients + pops). */
-    --brand: 262 90% 60%;
+    /* Brand accent — royal-blue primary + plum-violet partner for gradients. */
+    --brand: 219 93% 52%;
     --brand-foreground: 0 0% 100%;
-    --brand-2: 320 90% 60%;
+    --brand-2: 271 70% 45%;
+
+    /* Amber highlight — headline marks, badges, KPIs. */
+    --highlight: 37 91% 55%;
+    --highlight-foreground: 221 39% 11%;
+
+    /* Ledger / status accents (CEO journal debit/credit, SAP flow states). */
+    --pos: 161 94% 30%;
+    --neg: 0 84% 45%;
+    --debit: 201 96% 32%;
+    --credit: 163 94% 24%;
 
     --radius: 1rem;
+
+    /* Typography — the 3-font rule, one job per font:
+         Primary / body    → Roboto            (paragraphs, UI, long-form readability)
+         Secondary / heads → Helvetica         (display headlines via `font-display`)
+         Accent            → JetBrains Mono    (eyebrows, counters, meta — sparingly)
+       Each `.theme-*` layer re-points these; `font-family` is applied on the
+       theme wrapper so the whole subtree inherits without per-element classes. */
+    --font-sans: var(--font-roboto), system-ui, sans-serif;
+    --font-display: 'Helvetica Neue', Helvetica, Arial, var(--font-roboto), sans-serif;
+    --font-mono: var(--font-jetbrains), var(--font-geist-mono), ui-monospace, monospace;
 
     /* Height of the fixed navbar (see Navbar `h-16`). Sections size against it. */
     --header-h: 4rem;
   }
 
   .dark {
-    /* Deep indigo-black canvas with vivid accents (dark mode). */
-    --background: 260 32% 7%;
-    --foreground: 260 15% 96%;
+    /* Deep plum-navy canvas with vivid accents (dark mode). */
+    --background: 230 32% 7%;
+    --foreground: 223 15% 96%;
 
-    --card: 260 28% 10%;
-    --card-foreground: 260 15% 96%;
+    --card: 230 28% 10%;
+    --card-foreground: 223 15% 96%;
 
-    --muted: 260 20% 15%;
-    --muted-foreground: 260 10% 66%;
+    --muted: 230 20% 15%;
+    --muted-foreground: 223 10% 66%;
 
-    --border: 260 20% 18%;
-    --input: 260 20% 18%;
-    --ring: 262 95% 72%;
+    --border: 230 20% 18%;
+    --input: 230 20% 18%;
+    --ring: 219 95% 68%;
 
-    --brand: 262 95% 72%;
+    --brand: 219 95% 65%;
     --brand-foreground: 0 0% 100%;
-    --brand-2: 320 95% 70%;
+    --brand-2: 271 80% 68%;
+
+    --highlight: 37 95% 60%;
+    --highlight-foreground: 221 39% 11%;
+
+    --pos: 161 80% 45%;
+    --neg: 0 84% 62%;
+    --debit: 201 90% 55%;
+    --credit: 163 70% 45%;
+  }
+
+  /* ────────────────────────────────────────────────────────────────
+     Per-layer re-skin (from the KC multi-workspace design system).
+     Each workspace overrides ONLY accent + radius — never canvas/surface —
+     so the light/dark toggle keeps working inside every portal. Applied on
+     the shell root by PortalShell via `config.kind`. Control Center is the
+     one exception: it is an always-dark ops terminal and sets its own canvas.
+     ──────────────────────────────────────────────────────────────── */
+
+  /* Layer 2A — Brand Portal · Modern SaaS (Linear/Stripe), indigo + emerald. */
+  .theme-brand {
+    --brand: 243 75% 59%;
+    --brand-foreground: 0 0% 100%;
+    --brand-2: 160 84% 39%;
+    --ring: 243 75% 59%;
+    --radius: 0.75rem;
+    --font-sans: var(--font-roboto), var(--font-geist-sans), system-ui, sans-serif;
+    --font-display: 'Helvetica Neue', Helvetica, Arial, var(--font-roboto), sans-serif;
+    font-family: var(--font-sans);
+  }
+
+  /* Layer 2B — Creator Portal · Editorial studio, rose + amber.
+     3-font split: Roboto body / Helvetica display / mono accent (inherited). */
+  .theme-creator {
+    --brand: 347 77% 50%;
+    --brand-foreground: 0 0% 100%;
+    --brand-2: 32 95% 44%;
+    --ring: 347 77% 50%;
+    --radius: 1rem;
+    --font-sans: var(--font-roboto), system-ui, sans-serif;
+    --font-display: 'Helvetica Neue', Helvetica, Arial, var(--font-roboto), sans-serif;
+    font-family: var(--font-sans);
+  }
+
+  /* Layer 2C — Employee Portal · SAP Fiori enterprise (Inter ≈ SAP "72"). */
+  .theme-employee {
+    --brand: 212 100% 47%;
+    --brand-foreground: 0 0% 100%;
+    --brand-2: 137 50% 29%;
+    --ring: 212 100% 47%;
+    --radius: 0.375rem;
+    --font-sans: var(--font-roboto), system-ui, sans-serif;
+    --font-display: 'Helvetica Neue', Helvetica, Arial, var(--font-roboto), sans-serif;
+    font-family: var(--font-sans);
+  }
+
+  /* Layer 2D — CEO Portal · Executive ledger (Inter + tabular mono figures). */
+  .theme-ceo {
+    --brand: 26 90% 37%;
+    --brand-foreground: 0 0% 100%;
+    --brand-2: 201 96% 32%;
+    --ring: 26 90% 37%;
+    --radius: 0.625rem;
+    --font-sans: var(--font-roboto), system-ui, sans-serif;
+    --font-display: 'Helvetica Neue', Helvetica, Arial, var(--font-roboto), sans-serif;
+    font-family: var(--font-sans);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Layer 2E — Super-Admin · Platform governance (Inter + JetBrains Mono). */
+  .theme-superadmin {
+    --brand: 262 83% 58%;
+    --brand-foreground: 0 0% 100%;
+    --brand-2: 161 94% 30%;
+    --ring: 262 83% 58%;
+    --radius: 0.5rem;
+    --font-sans: var(--font-roboto), system-ui, sans-serif;
+    --font-display: 'Helvetica Neue', Helvetica, Arial, var(--font-roboto), sans-serif;
+    font-family: var(--font-sans);
+  }
+
+  /* Public homepage pin — keeps the warm editorial canvas (and the token-driven
+     Footer) light even when the global theme is dark, so the page reads as one
+     piece. Mirrors the `:root` light values. */
+  .theme-public-light {
+    --background: 223 70% 99%;
+    --foreground: 221 39% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 221 39% 11%;
+    --muted: 223 70% 96%;
+    --muted-foreground: 221 14% 45%;
+    --border: 223 30% 91%;
+    --input: 223 30% 91%;
+    --ring: 219 93% 52%;
+    --brand: 219 93% 52%;
+    --brand-foreground: 0 0% 100%;
+    --brand-2: 271 70% 45%;
+  }
+
+  /* Layer 3 — Control Center · Obsidian dark-ops terminal, cyan + amber.
+     Intentionally always-dark: overrides the canvas too (pair with `.dark`).
+     Geist Sans UI + JetBrains Mono telemetry. */
+  .theme-controlcenter {
+    --background: 240 10% 4%;
+    --foreground: 240 6% 90%;
+    --card: 240 8% 8%;
+    --card-foreground: 240 6% 90%;
+    --muted: 240 6% 12%;
+    --muted-foreground: 240 5% 55%;
+    --border: 240 4% 16%;
+    --input: 240 4% 16%;
+    --ring: 189 94% 43%;
+    --brand: 189 94% 43%;
+    --brand-foreground: 240 10% 4%;
+    --brand-2: 38 92% 50%;
+    --radius: 0.5rem;
+    --font-sans: var(--font-geist-sans), var(--font-roboto), system-ui, sans-serif;
+    --font-display: var(--font-geist-sans), var(--font-roboto), system-ui, sans-serif;
+    font-family: var(--font-sans);
   }
 
   * {
@@ -157,6 +296,31 @@
   /* Two-tone brand gradient — for fills (buttons, icon chips, orbs). */
   .bg-brand-gradient {
     background-image: linear-gradient(120deg, hsl(var(--brand)), hsl(var(--brand-2)));
+  }
+
+  /* Amber highlight — headline marks, KPI chips, "new" badges. */
+  .bg-highlight {
+    background-color: hsl(var(--highlight));
+  }
+  .text-highlight {
+    color: hsl(var(--highlight));
+  }
+  .border-highlight {
+    border-color: hsl(var(--highlight));
+  }
+
+  /* Ledger / flow status accents (CEO journal, SAP approvals). */
+  .text-pos {
+    color: hsl(var(--pos));
+  }
+  .text-neg {
+    color: hsl(var(--neg));
+  }
+  .text-debit {
+    color: hsl(var(--debit));
+  }
+  .text-credit {
+    color: hsl(var(--credit));
   }
 
   /* Soft colored glow used under primary CTAs and highlight cards. */

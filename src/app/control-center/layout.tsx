@@ -9,5 +9,11 @@ export const metadata: Metadata = {
 };
 
 export default function AdminAreaLayout({ children }: { children: React.ReactNode }) {
-  return <>{children}</>;
+  // Layer 3 — always-dark obsidian "ops terminal" (cyan + amber). Themes the
+  // whole area, including the login gate that renders outside the (panel) shell.
+  return (
+    <div className="theme-controlcenter dark min-h-dvh bg-background text-foreground">
+      {children}
+    </div>
+  );
 }

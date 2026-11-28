@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Inter, Sora } from 'next/font/google';
+import { Roboto, JetBrains_Mono } from 'next/font/google';
 import { GeistSans } from 'geist/font/sans';
 import { GeistMono } from 'geist/font/mono';
 import './globals.css';
@@ -8,12 +8,24 @@ import { Providers } from '@/components/providers';
 import { MobileTabBar } from '@/components/mobile-tab-bar';
 import { site } from '@/lib/site';
 
-const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' });
-
-// Bold, modern geometric sans for headlines + the KC wordmark.
-const sora = Sora({
+/**
+ * Typography — the 3-font rule, one job per font (composed in globals.css):
+ *   Primary / body    → Roboto (loaded here)
+ *   Secondary / heads → Helvetica (local stack: Helvetica Neue → Arial → Roboto)
+ *   Accent            → JetBrains Mono (eyebrows, counters, meta — sparingly)
+ * Geist stays loaded for the Control Center terminal theme.
+ */
+const roboto = Roboto({
   subsets: ['latin'],
-  variable: '--font-display',
+  weight: ['300', '400', '500', '700', '900'],
+  variable: '--font-roboto',
+  display: 'swap',
+});
+
+// Monospace accent for enterprise/ops layers (SAP, CEO ledger, terminal).
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ['latin'],
+  variable: '--font-jetbrains',
   display: 'swap',
 });
 
@@ -47,7 +59,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${GeistSans.variable} ${GeistMono.variable} ${inter.variable} ${sora.variable}`}
+      className={`${GeistSans.variable} ${GeistMono.variable} ${roboto.variable} ${jetbrainsMono.variable}`}
     >
       <body className="min-h-dvh font-sans">
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem disableTransitionOnChange>

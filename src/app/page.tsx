@@ -1,35 +1,13 @@
-import { Navbar } from '@/components/navbar';
 import { Footer } from '@/components/footer';
-import { Hero } from '@/components/sections/hero';
-import { TrustedBy } from '@/components/sections/trusted-by';
-import { WhyUs } from '@/components/sections/why-us';
-import { Skilled } from '@/components/sections/skilled';
-import { Services } from '@/components/sections/services';
-import { Showcase } from '@/components/sections/showcase';
-import { Ecosystem } from '@/components/sections/ecosystem';
-import { Stats } from '@/components/sections/stats';
-import { Testimonials } from '@/components/sections/testimonials';
-import { Team } from '@/components/sections/team';
-import { CTA } from '@/components/sections/cta';
+import { PublicHome } from '@/components/sections/public-home';
 
 export default function HomePage() {
+  // Pin the homepage (and its token-driven Footer) to the light editorial
+  // canvas so the warm-peach design reads as one piece regardless of theme.
   return (
-    <>
-      <Navbar />
-      <main>
-        <Hero />
-        <TrustedBy />
-        <WhyUs />
-        <Skilled />
-        <Services />
-        <Showcase />
-        <Ecosystem />
-        <Stats />
-        <Testimonials />
-        <Team variant="compact" />
-        <CTA />
-      </main>
+    <div className="theme-public-light bg-background text-foreground">
+      <PublicHome />
       <Footer />
-    </>
+    </div>
   );
 }

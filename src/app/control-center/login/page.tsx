@@ -1,7 +1,5 @@
 import type { Metadata } from 'next';
-import { ShieldCheck } from 'lucide-react';
-import { AuthShell } from '@/components/auth-shell';
-import { AdminLoginForm } from '@/components/forms/admin-login-form';
+import { ControlCenterGate } from '@/components/forms/control-center-gate';
 
 // Hidden admin login. Not linked anywhere in the public site and never indexed.
 export const metadata: Metadata = {
@@ -10,17 +8,5 @@ export const metadata: Metadata = {
 };
 
 export default function AdminLoginPage() {
-  return (
-    <AuthShell
-      title="Control Center"
-      subtitle="Restricted area — authorized administrators only."
-      footer={
-        <span className="inline-flex items-center gap-1.5">
-          <ShieldCheck className="size-3.5" /> Access is monitored and logged.
-        </span>
-      }
-    >
-      <AdminLoginForm />
-    </AuthShell>
-  );
+  return <ControlCenterGate />;
 }

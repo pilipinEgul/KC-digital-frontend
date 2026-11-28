@@ -1,58 +1,36 @@
-import Link from 'next/link';
-import { ArrowRight } from 'lucide-react';
-import { PageHeader, StatCard, StatusBadge } from '@/components/portal/widgets';
-import { Card, CardHeader, CardTitle } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
-import { demoCreatorStats, demoCreatorApplications } from '@/lib/portal';
+import { Star } from 'lucide-react';
+import { PageHeader, StatCard } from '@/components/portal/widgets';
+import { DeliverableCard } from '@/components/portal/record-card';
+import { demoCreatorStats, demoCreatorDeliverables } from '@/lib/portal';
 
 export default function CreatorDashboard() {
   return (
     <>
       <PageHeader
-        title="Your creator hub"
+        eyebrow="/portal/creator/dashboard"
+        title="Creator Dashboard"
         description="Track applications, deliverables, and how brands are discovering you."
+        action={
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-stone-200 bg-white px-3 py-1.5 text-xs font-medium text-zinc-700">
+            <Star className="size-3.5 fill-amber-400 text-amber-400" /> 4.98 Rating • 1.8M Reach
+          </span>
+        }
       />
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {demoCreatorStats.map((s) => (
-          <StatCard key={s.label} {...s} />
+        {demoCreatorStats.map((s, i) => (
+          <StatCard key={s.label} {...s} index={i} />
         ))}
       </div>
 
-      <Card className="mt-6">
-        <CardHeader>
-          <CardTitle>Recent applications</CardTitle>
-          <Link href="/portal/creator/applications">
-            <Button variant="ghost" size="sm">
-              View all <ArrowRight />
-            </Button>
-          </Link>
-        </CardHeader>
-        <div className="overflow-x-auto">
-          <table className="w-full text-sm">
-            <thead>
-              <tr className="border-b border-border text-left text-muted-foreground">
-                <th className="pb-3 font-medium">Campaign</th>
-                <th className="pb-3 font-medium">Brand</th>
-                <th className="pb-3 font-medium">Status</th>
-                <th className="pb-3 font-medium">Applied</th>
-              </tr>
-            </thead>
-            <tbody>
-              {demoCreatorApplications.map((a) => (
-                <tr key={a.id} className="border-b border-border/60 last:border-0">
-                  <td className="py-3 pr-4 font-medium">{a.campaign}</td>
-                  <td className="py-3 pr-4 text-muted-foreground">{a.brand}</td>
-                  <td className="py-3 pr-4">
-                    <StatusBadge status={a.status} />
-                  </td>
-                  <td className="py-3 text-muted-foreground">{a.appliedAt}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </Card>
+      <h2 className="mb-4 mt-8 text-sm font-semibold uppercase tracking-wider text-muted-foreground">
+        Active Deliverables
+      </h2>
+      <div className="grid gap-4 md:grid-cols-3">
+        {demoCreatorDeliverables.map((d) => (
+          <DeliverableCard key={d.id} {...d} />
+        ))}
+      </div>
     </>
   );
 }

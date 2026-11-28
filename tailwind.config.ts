@@ -39,10 +39,11 @@ const config: Config = {
         '4xl': '2rem',
       },
       fontFamily: {
-        sans: ['var(--font-inter)', 'var(--font-geist-sans)', 'system-ui', 'sans-serif'],
-        // Headlines + wordmark use a bold modern sans.
-        display: ['var(--font-display)', 'var(--font-inter)', 'system-ui', 'sans-serif'],
-        mono: ['var(--font-geist-mono)', 'monospace'],
+        // Per-layer stacks composed in globals.css; each `.theme-*` re-points
+        // --font-sans/--font-display/--font-mono (fallbacks baked into the vars).
+        sans: ['var(--font-sans)', 'system-ui', 'sans-serif'],
+        display: ['var(--font-display)', 'var(--font-sans)', 'system-ui', 'sans-serif'],
+        mono: ['var(--font-mono)', 'ui-monospace', 'monospace'],
       },
       letterSpacing: {
         tightest: '-0.04em',

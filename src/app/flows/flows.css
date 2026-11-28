@@ -1,0 +1,130 @@
+/* Scoped styles for the Main Flows diagram (/flows).
+   Everything is namespaced under .flowmap so it can't collide with site styles.
+   Dark mode follows the site's `.dark` class (next-themes), not prefers-color-scheme. */
+
+.flowmap {
+  --fm-bg: #eef2f7;
+  --fm-paper: #ffffff;
+  --fm-ink: #1f2a37;
+  --fm-muted: #64748b;
+  --fm-line: #9aa7b8;
+  --fm-rule: #dde4ec;
+  --fm-start: #0f9d8c;
+  --fm-start-2: #0c877a;
+  --fm-hub-bg: #ece6f8;
+  --fm-hub-ink: #5a4a8c;
+  --fm-hub-bd: #d8ccef;
+  --fm-step-bg: #dcebfb;
+  --fm-step-ink: #1f4e79;
+  --fm-step-bd: #c4dcf6;
+  --fm-feat-bg: #d8f1e6;
+  --fm-feat-ink: #0f7257;
+  --fm-feat-bd: #bde8d4;
+  --fm-acct-bg: #dcf2e2;
+  --fm-acct-ink: #1f7a44;
+  --fm-acct-bd: #c3e8cd;
+  --fm-dia-a: #e4894c;
+  --fm-dia-b: #0f9d8c;
+  --fm-shadow: 0 1px 2px rgba(16, 24, 40, 0.06), 0 6px 18px -10px rgba(16, 24, 40, 0.18);
+  --fm-radius: 13px;
+  --fm-font: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  color: var(--fm-ink);
+  font-family: var(--fm-font);
+  line-height: 1.3;
+  background:
+    radial-gradient(60% 40% at 92% 4%, color-mix(in srgb, var(--fm-start) 10%, transparent), transparent 60%),
+    radial-gradient(50% 40% at 6% 96%, color-mix(in srgb, var(--fm-hub-ink) 10%, transparent), transparent 60%),
+    var(--fm-bg);
+}
+
+.dark .flowmap {
+  --fm-bg: #0e141c;
+  --fm-paper: #151d27;
+  --fm-ink: #e7edf5;
+  --fm-muted: #94a3b6;
+  --fm-line: #46566a;
+  --fm-rule: #243040;
+  --fm-start: #15b3a0;
+  --fm-start-2: #0f9486;
+  --fm-hub-bg: #2a2440;
+  --fm-hub-ink: #c9bdf0;
+  --fm-hub-bd: #3b3358;
+  --fm-step-bg: #152c45;
+  --fm-step-ink: #a9cef5;
+  --fm-step-bd: #1f3c5c;
+  --fm-feat-bg: #103528;
+  --fm-feat-ink: #86e4bf;
+  --fm-feat-bd: #1c4d3b;
+  --fm-acct-bg: #123222;
+  --fm-acct-ink: #8fe0a6;
+  --fm-acct-bd: #1d4a31;
+  --fm-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 22px -12px rgba(0, 0, 0, 0.6);
+}
+
+.flowmap .wrap { max-width: 1120px; margin: 0 auto; padding: clamp(20px, 4vw, 44px) clamp(14px, 3vw, 32px) 56px; }
+
+.flowmap .top { text-align: center; margin-bottom: clamp(18px, 3vw, 30px); }
+.flowmap .top h1 { font-size: clamp(1.7rem, 3.4vw, 2.5rem); letter-spacing: -0.02em; margin: 0; text-wrap: balance; }
+.flowmap .top p { color: var(--fm-muted); margin: 8px 0 0; font-size: 0.95rem; }
+
+.flowmap .board { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(18px, 3vw, 40px); position: relative; }
+.flowmap .board::before { content: ""; position: absolute; top: 48px; bottom: 90px; left: 50%; width: 1px; background: linear-gradient(var(--fm-rule), transparent 90%); translate: -0.5px 0; }
+@media (max-width: 820px) {
+  .flowmap .board { grid-template-columns: 1fr; }
+  .flowmap .board::before { display: none; }
+}
+
+.flowmap .col-title { text-align: center; margin: 0 0 18px; }
+.flowmap .col-title b { font-size: clamp(1.05rem, 2.2vw, 1.3rem); letter-spacing: -0.01em; }
+.flowmap .col-title span { display: block; color: var(--fm-muted); font-size: 0.8rem; margin-top: 2px; }
+
+.flowmap .flow { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+
+.flowmap .node { display: inline-flex; align-items: center; gap: 9px; padding: 10px 14px; border-radius: var(--fm-radius); background: var(--fm-paper); color: var(--fm-ink); border: 1px solid var(--fm-rule); box-shadow: var(--fm-shadow); font-weight: 600; font-size: 0.83rem; text-align: left; }
+.flowmap .node .ic { width: 18px; height: 18px; flex: 0 0 auto; }
+.flowmap .node small { display: block; font-weight: 500; font-size: 0.72rem; opacity: 0.8; }
+
+.flowmap .pill { border-radius: 999px; padding: 9px 20px; color: #fff; font-weight: 700; background: linear-gradient(180deg, var(--fm-start), var(--fm-start-2)); border: none; box-shadow: 0 6px 16px -8px color-mix(in srgb, var(--fm-start) 70%, transparent); }
+.flowmap .hub { background: var(--fm-hub-bg); color: var(--fm-hub-ink); border-color: var(--fm-hub-bd); }
+.flowmap .step { background: var(--fm-step-bg); color: var(--fm-step-ink); border-color: var(--fm-step-bd); }
+.flowmap .feat { background: var(--fm-feat-bg); color: var(--fm-feat-ink); border-color: var(--fm-feat-bd); }
+.flowmap .acct { background: var(--fm-acct-bg); color: var(--fm-acct-ink); border-color: var(--fm-acct-bd); }
+
+.flowmap .down { width: 2px; height: 26px; background: var(--fm-line); position: relative; margin: 1px 0; }
+.flowmap .down::after { content: ""; position: absolute; bottom: -1px; left: 50%; translate: -50% 0; border: 5px solid transparent; border-top-color: var(--fm-line); }
+
+.flowmap .lane { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px; width: 100%; }
+.flowmap .arr { flex: 0 0 auto; width: 20px; height: 2px; background: var(--fm-line); position: relative; }
+.flowmap .arr::after { content: ""; position: absolute; right: -1px; top: 50%; translate: 0 -50%; border: 5px solid transparent; border-left-color: var(--fm-line); }
+
+.flowmap .lanes { display: flex; flex-direction: column; gap: 12px; width: 100%; margin: 4px 0; }
+
+.flowmap .branch { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; width: 100%; }
+.flowmap .subflow { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 10px; border: 1px dashed var(--fm-rule); border-radius: 14px; }
+
+.flowmap .diamond { position: relative; display: grid; place-items: center; width: 130px; height: 130px; margin: 6px auto; }
+.flowmap .diamond::before { content: ""; position: absolute; inset: 16px; rotate: 45deg; border-radius: 12px; background: linear-gradient(135deg, var(--fm-dia-a), var(--fm-dia-b)); box-shadow: var(--fm-shadow); }
+.flowmap .diamond span { position: relative; color: #fff; font-weight: 700; font-size: 0.78rem; text-align: center; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25); }
+
+.flowmap .dlabels { display: flex; justify-content: space-between; width: 100%; max-width: 360px; color: var(--fm-muted); font-size: 0.76rem; font-weight: 600; margin-top: 2px; }
+
+.flowmap .legend { margin-top: 30px; border: 1px solid var(--fm-rule); border-radius: 16px; background: var(--fm-paper); box-shadow: var(--fm-shadow); padding: 16px 20px; }
+.flowmap .legend h2 { font-size: 0.95rem; margin: 0 0 12px; }
+.flowmap .legend .items { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px 20px; }
+.flowmap .legend .it { display: flex; align-items: center; gap: 10px; font-size: 0.8rem; color: var(--fm-ink); }
+.flowmap .swatch { width: 30px; height: 18px; border-radius: 999px; flex: 0 0 auto; border: 1px solid var(--fm-rule); }
+.flowmap .sw-se { background: linear-gradient(180deg, var(--fm-start), var(--fm-start-2)); border: none; }
+.flowmap .sw-hub { background: var(--fm-hub-bg); border-color: var(--fm-hub-bd); }
+.flowmap .sw-step { background: var(--fm-step-bg); border-color: var(--fm-step-bd); }
+.flowmap .sw-feat { background: var(--fm-feat-bg); border-color: var(--fm-feat-bd); }
+.flowmap .sw-type { width: 20px; height: 20px; border-radius: 6px; display: grid; place-items: center; color: var(--fm-muted); }
+.flowmap .sw-dia { width: 18px; height: 18px; border-radius: 4px; rotate: 45deg; flex: 0 0 auto; background: linear-gradient(135deg, var(--fm-dia-a), var(--fm-dia-b)); }
+
+.flowmap svg.sprite { position: absolute; width: 0; height: 0; }
+.flowmap .credit { text-align: center; color: var(--fm-muted); font-size: 0.72rem; margin-top: 26px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .flowmap .node { transition: transform 0.15s ease; }
+  .flowmap .node:hover { transform: translateY(-1px); }
+}

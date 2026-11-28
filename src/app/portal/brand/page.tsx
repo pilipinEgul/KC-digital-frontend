@@ -1,33 +1,39 @@
 import Link from 'next/link';
-import { ArrowRight } from 'lucide-react';
-import { PageHeader, StatCard, StatusBadge } from '@/components/portal/widgets';
+import { Plus } from 'lucide-react';
+import { PageHeader, StatCard, StatusBadge, type StatAccent } from '@/components/portal/widgets';
 import { Card, CardHeader, CardTitle } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
 import { demoBrandStats, demoBrandCampaigns, demoNotifications } from '@/lib/portal';
+
+const brandAccents: StatAccent[] = ['indigo', 'violet', 'amber', 'emerald'];
 
 export default function BrandDashboard() {
   return (
     <>
       <PageHeader
-        title="Welcome back 👋"
+        eyebrow="/portal/brand/dashboard"
+        title="Brand Dashboard"
         description="Here's what's happening across your campaigns today."
+        action={
+          <Link
+            href="/portal/brand/campaigns"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-3.5 py-2 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-indigo-700"
+          >
+            <Plus className="size-3.5" /> New Campaign
+          </Link>
+        }
       />
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {demoBrandStats.map((s) => (
-          <StatCard key={s.label} {...s} />
+        {demoBrandStats.map((s, i) => (
+          <StatCard key={s.label} {...s} accent={brandAccents[i]} index={i} />
         ))}
       </div>
 
       <div className="mt-6 grid gap-6 lg:grid-cols-3">
         <Card className="lg:col-span-2">
           <CardHeader>
-            <CardTitle>Recent campaigns</CardTitle>
-            <Link href="/portal/brand/campaigns">
-              <Button variant="ghost" size="sm">
-                View all <ArrowRight />
-              </Button>
-            </Link>
+            <CardTitle>Active Brand Campaigns &amp; Creator Proposals</CardTitle>
+            <span className="text-xs text-muted-foreground">Updated 2m ago</span>
           </CardHeader>
           <div className="overflow-x-auto">
             <table className="w-full text-sm">

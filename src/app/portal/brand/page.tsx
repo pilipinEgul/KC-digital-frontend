@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { Plus } from 'lucide-react';
 import { PageHeader, StatCard, StatusBadge, type StatAccent } from '@/components/portal/widgets';
 import { Card, CardHeader, CardTitle } from '@/components/ui/card';
+import { DiscoveryCallCard } from '@/components/portal/discovery-call';
 import { demoBrandStats, demoBrandCampaigns, demoNotifications } from '@/lib/portal';
 
 const brandAccents: StatAccent[] = ['indigo', 'violet', 'amber', 'emerald'];
@@ -61,6 +62,8 @@ export default function BrandDashboard() {
           </div>
         </Card>
 
+        <div className="space-y-6">
+        <DiscoveryCallCard />
         <Card>
           <CardHeader>
             <CardTitle>Notifications</CardTitle>
@@ -81,6 +84,7 @@ export default function BrandDashboard() {
             ))}
           </ul>
         </Card>
+        </div>
       </div>
     </>
   );

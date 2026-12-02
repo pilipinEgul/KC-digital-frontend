@@ -64,6 +64,7 @@ export const portals: Record<PortalKind, PortalConfig> = {
       { title: 'Creators', href: '/control-center/creators', icon: 'Sparkles' },
       { title: 'Campaigns', href: '/control-center/campaigns', icon: 'Megaphone' },
       { title: 'Announcements', href: '/control-center/announcements', icon: 'Megaphone' },
+      { title: 'Hiring', href: '/control-center/hiring', icon: 'Briefcase' },
       { title: 'Activity Logs', href: '/control-center/activity', icon: 'ScrollText' },
     ],
   },

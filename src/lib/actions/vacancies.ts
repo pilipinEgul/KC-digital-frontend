@@ -1,0 +1,48 @@
+'use server';
+
+import { revalidatePath } from 'next/cache';
+import {
+  applyToVacancy,
+  createVacancy,
+  setVacancyStatus,
+} from '@/lib/server/vacancies';
+
+export async function createVacancyAction(payload: {
+  title: string;
+  department?: string;
+  location?: string;
+  employment_type?: string;
+  description: string;
+  requirements?: string;
+  apply_url?: string;
+}) {
+  if (!payload.title?.trim() || !payload.description?.trim()) {
+    return { ok: false as const, error: 'Title and description are required.' };
+  }
+  const res = await createVacancy(payload);
+  if (res.ok) {
+    revalidatePath('/careers');
+    revalidatePath('/control-center/hiring');
+  }
+  return res;
+}
+
+export async function toggleVacancyAction(slug: string, status: 'open' | 'closed') {
+  const res = await setVacancyStatus(slug, status);
+  if (res.ok) {
+    revalidatePath('/careers');
+    revalidatePath(`/careers/${slug}`);
+    revalidatePath('/control-center/hiring');
+  }
+  return res;
+}
+
+export async function applyVacancyAction(
+  slug: string,
+  payload: { name: string; email: string; phone?: string; portfolio_url?: string; resume_url?: string; message?: string },
+) {
+  if (!payload.name?.trim() || !payload.email?.includes('@')) {
+    return { ok: false as const, error: 'Please provide your name and a valid email.' };
+  }
+  return applyToVacancy(slug, payload);
+}

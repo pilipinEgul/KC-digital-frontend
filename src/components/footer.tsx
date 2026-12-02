@@ -9,6 +9,7 @@ const columns = [
       { title: 'About', href: '/about' },
       { title: 'Our Companies', href: '/companies' },
       { title: 'Strategic Partners', href: '/partners' },
+      { title: 'Careers', href: '/careers' },
     ],
   },
   {

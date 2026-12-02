@@ -51,7 +51,6 @@ export function HiringManager({ initial, live }: { initial: Vacancy[]; live: boo
       employment_type: String(fd.get('type') ?? '') || undefined,
       description: String(fd.get('description') ?? ''),
       requirements: String(fd.get('requirements') ?? '') || undefined,
-      apply_url: String(fd.get('apply_url') ?? '') || undefined,
     });
     setSending(false);
     if (!res.ok || !res.vacancy) {
@@ -122,11 +121,6 @@ export function HiringManager({ initial, live }: { initial: Vacancy[]; live: boo
                 >
                   {v.status}
                 </span>
-                {v.apply_url && (
-                  <span className="rounded bg-sky-500/15 px-2 py-0.5 font-mono text-[10px] text-sky-400">
-                    external form
-                  </span>
-                )}
               </div>
               <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
                 <span className="font-mono">/careers/{v.slug}</span>
@@ -195,14 +189,6 @@ export function HiringManager({ initial, live }: { initial: Vacancy[]; live: boo
               id="v-req"
               name="requirements"
               placeholder={'1+ year experience\nStrong copywriting\nCanva skills'}
-            />
-          </Field>
-          <Field label="External form URL (optional)" htmlFor="v-url">
-            <Input
-              id="v-url"
-              name="apply_url"
-              type="url"
-              placeholder="https://docs.google.com/forms/… (applicants get redirected here)"
             />
           </Field>
           <div className="flex justify-end gap-2 pt-2">

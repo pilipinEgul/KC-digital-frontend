@@ -14,7 +14,6 @@ export async function createVacancyAction(payload: {
   employment_type?: string;
   description: string;
   requirements?: string;
-  apply_url?: string;
 }) {
   if (!payload.title?.trim() || !payload.description?.trim()) {
     return { ok: false as const, error: 'Title and description are required.' };
@@ -39,7 +38,19 @@ export async function toggleVacancyAction(slug: string, status: 'open' | 'closed
 
 export async function applyVacancyAction(
   slug: string,
-  payload: { name: string; email: string; phone?: string; portfolio_url?: string; resume_url?: string; message?: string },
+  payload: {
+    name: string;
+    email: string;
+    phone?: string;
+    location?: string;
+    portfolio_url?: string;
+    facebook_url?: string;
+    resume_url?: string;
+    experience?: string;
+    expected_salary?: string;
+    available_from?: string;
+    message?: string;
+  },
 ) {
   if (!payload.name?.trim() || !payload.email?.includes('@')) {
     return { ok: false as const, error: 'Please provide your name and a valid email.' };

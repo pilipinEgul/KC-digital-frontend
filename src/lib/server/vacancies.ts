@@ -13,8 +13,6 @@ export interface Vacancy {
   description: string;
   /** Newline-separated requirement lines. */
   requirements: string | null;
-  /** External form override (e.g. Google Forms) — Apply redirects here. */
-  apply_url: string | null;
   status: 'open' | 'closed';
   applications_count?: number;
   created_at?: string;
@@ -33,7 +31,6 @@ const demoVacancies: Vacancy[] = [
       'Own content calendars and daily storytelling for a portfolio of KC brand clients across Facebook, Instagram, and TikTok.',
     requirements:
       '1+ year social media management experience\nStrong copywriting in English & Filipino\nCanva / basic design skills\nComfortable with posting schedules & community management',
-    apply_url: null,
     status: 'open',
   },
   {
@@ -47,7 +44,6 @@ const demoVacancies: Vacancy[] = [
       'Cut scroll-stopping short-form video for creator campaigns and client ads — hooks, captions, sound design.',
     requirements:
       'Portfolio of short-form edits\nCapCut / Premiere proficiency\nFast turnaround discipline',
-    apply_url: null,
     status: 'open',
   },
 ];
@@ -132,7 +128,6 @@ export const createVacancy = (payload: {
   employment_type?: string;
   description: string;
   requirements?: string;
-  apply_url?: string;
 }) => adminWrite('vacancies', 'POST', payload);
 
 export const setVacancyStatus = (slug: string, status: 'open' | 'closed') =>
@@ -140,7 +135,19 @@ export const setVacancyStatus = (slug: string, status: 'open' | 'closed') =>
 
 export async function applyToVacancy(
   slug: string,
-  payload: { name: string; email: string; phone?: string; portfolio_url?: string; resume_url?: string; message?: string },
+  payload: {
+    name: string;
+    email: string;
+    phone?: string;
+    location?: string;
+    portfolio_url?: string;
+    facebook_url?: string;
+    resume_url?: string;
+    experience?: string;
+    expected_salary?: string;
+    available_from?: string;
+    message?: string;
+  },
 ): Promise<{ ok: boolean; error?: string }> {
   try {
     const res = await fetch(

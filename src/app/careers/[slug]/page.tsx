@@ -103,22 +103,6 @@ export default async function VacancyPage({ params }: { params: Promise<{ slug: 
                   See open roles <ArrowUpRight className="size-3.5" />
                 </Link>
               </div>
-            ) : vacancy.apply_url ? (
-              <div className="rounded-3xl border border-brand/30 bg-gradient-to-br from-brand/5 to-transparent p-8 text-center shadow-sm">
-                <h3 className="font-display text-lg font-extrabold">Ready to apply?</h3>
-                <p className="mt-2 text-sm text-muted-foreground">
-                  Applications for this role are collected through our application form.
-                </p>
-                <a
-                  href={vacancy.apply_url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-5 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-amber-400 to-orange-400 px-7 py-3 text-sm font-bold text-[#22093A] shadow-lg shadow-amber-500/30 transition-all hover:-translate-y-0.5 hover:brightness-110"
-                >
-                  Apply now <ArrowUpRight className="size-4" />
-                </a>
-                <p className="mt-3 text-[11px] text-muted-foreground">Opens in a new tab</p>
-              </div>
             ) : (
               <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
                 <h3 className="font-display text-lg font-extrabold">Apply for this role</h3>

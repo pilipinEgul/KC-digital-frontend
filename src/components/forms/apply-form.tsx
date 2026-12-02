@@ -8,7 +8,17 @@ import { Field } from '@/components/ui/field';
 import { Textarea } from '@/components/ui/textarea';
 import { applyVacancyAction } from '@/lib/actions/vacancies';
 
-/** Native application form for a vacancy (used when no external apply_url). */
+const EXPERIENCE_LEVELS = [
+  'Less than 1 year',
+  '1-2 years',
+  '3-5 years',
+  '5+ years',
+];
+
+const selectClass =
+  'h-11 w-full rounded-xl border border-input bg-background px-3 text-sm outline-none transition-colors focus:border-brand focus:ring-2 focus:ring-ring';
+
+/** KC's native application form — every submission lands in Postgres. */
 export function ApplyForm({ slug }: { slug: string }) {
   const [sending, setSending] = React.useState(false);
   const [done, setDone] = React.useState(false);
@@ -23,8 +33,13 @@ export function ApplyForm({ slug }: { slug: string }) {
       name: String(fd.get('name') ?? ''),
       email: String(fd.get('email') ?? ''),
       phone: String(fd.get('phone') ?? '') || undefined,
+      location: String(fd.get('location') ?? '') || undefined,
+      facebook_url: String(fd.get('facebook') ?? '') || undefined,
       portfolio_url: String(fd.get('portfolio') ?? '') || undefined,
       resume_url: String(fd.get('resume') ?? '') || undefined,
+      experience: String(fd.get('experience') ?? '') || undefined,
+      expected_salary: String(fd.get('salary') ?? '') || undefined,
+      available_from: String(fd.get('available') ?? '') || undefined,
       message: String(fd.get('message') ?? '') || undefined,
     });
     setSending(false);
@@ -56,18 +71,61 @@ export function ApplyForm({ slug }: { slug: string }) {
         <Field label="Email" htmlFor="ap-email">
           <Input id="ap-email" name="email" type="email" required placeholder="you@email.com" />
         </Field>
-        <Field label="Phone (optional)" htmlFor="ap-phone">
-          <Input id="ap-phone" name="phone" placeholder="+63 …" />
+        <Field label="Phone / WhatsApp" htmlFor="ap-phone">
+          <Input id="ap-phone" name="phone" required placeholder="+63 9XX XXX XXXX" />
         </Field>
       </div>
-      <Field label="Portfolio / profile link (optional)" htmlFor="ap-portfolio">
-        <Input id="ap-portfolio" name="portfolio" type="url" placeholder="https://…" />
+      <Field label="City / Location" htmlFor="ap-location">
+        <Input id="ap-location" name="location" placeholder="e.g. Surallah, South Cotabato" />
       </Field>
-      <Field label="Resume link (optional)" htmlFor="ap-resume">
-        <Input id="ap-resume" name="resume" type="url" placeholder="Google Drive / PDF link" />
+
+      <div className="grid gap-4 sm:grid-cols-2">
+        <Field label="Facebook profile" htmlFor="ap-facebook">
+          <Input id="ap-facebook" name="facebook" type="url" placeholder="https://facebook.com/you" />
+        </Field>
+        <Field label="Portfolio / work samples" htmlFor="ap-portfolio">
+          <Input id="ap-portfolio" name="portfolio" type="url" placeholder="https://…" />
+        </Field>
+      </div>
+      <Field label="Resume / CV link" htmlFor="ap-resume">
+        <Input
+          id="ap-resume"
+          name="resume"
+          type="url"
+          required
+          placeholder="Google Drive / PDF link (set sharing to “anyone with the link”)"
+        />
       </Field>
-      <Field label="Why you? (optional)" htmlFor="ap-message">
-        <Textarea id="ap-message" name="message" placeholder="A short pitch — experience, niches, results…" />
+
+      <div className="grid gap-4 sm:grid-cols-3">
+        <Field label="Experience" htmlFor="ap-exp">
+          <select id="ap-exp" name="experience" required defaultValue="" className={selectClass}>
+            <option value="" disabled>
+              Select…
+            </option>
+            {EXPERIENCE_LEVELS.map((l) => (
+              <option key={l} value={l}>
+                {l}
+              </option>
+            ))}
+          </select>
+        </Field>
+        <Field label="Expected salary (₱)" htmlFor="ap-salary">
+          <Input id="ap-salary" name="salary" placeholder="e.g. 18,000/mo" />
+        </Field>
+        <Field label="Can start on" htmlFor="ap-available">
+          <Input id="ap-available" name="available" type="date" />
+        </Field>
+      </div>
+
+      <Field label="Why should we hire you?" htmlFor="ap-message">
+        <Textarea
+          id="ap-message"
+          name="message"
+          required
+          minLength={20}
+          placeholder="Tell us about yourself — experience, best work, and why KC…"
+        />
       </Field>
 
       {error && (

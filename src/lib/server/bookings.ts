@@ -14,9 +14,9 @@ export interface BookingPayload {
 
 /**
  * POST the booking to the Laravel API (Postgres-backed `discovery_calls`).
- * Mirrors the journal/users pattern: when the API is unreachable the caller
- * still gets `{ ok: true, live: false }` so the UX never dead-ends — the
- * booking simply isn't persisted until the backend is up.
+ * Unlike the read-only demo fallbacks elsewhere, a booking must never
+ * pretend to succeed: if the API is unreachable the caller gets an honest
+ * failure so the customer isn't told "booked" when nothing was stored.
  */
 export async function createDiscoveryCall(
   payload: BookingPayload,
@@ -36,7 +36,12 @@ export async function createDiscoveryCall(
     }
     return { ok: false, live: true, error: `Booking failed (${res.status}).` };
   } catch {
-    // API offline — accept optimistically (demo mode).
-    return { ok: true, live: false };
+    // API offline — fail honestly instead of faking a confirmation.
+    return {
+      ok: false,
+      live: false,
+      error:
+        'Booking is temporarily unavailable. Please try again in a moment, or email kcdigitalmarketingservices@gmail.com.',
+    };
   }
 }

@@ -99,10 +99,10 @@ export async function logout(): Promise<void> {
  * users to /login and unauthorized users to /login?denied=1. Returns the user
  * so the caller can render their name, etc.
  */
-export async function requireRole(roles: string[]): Promise<AuthUser> {
+export async function requireRole(roles: string[], loginPath = '/login'): Promise<AuthUser> {
   const user = await getCurrentUser();
-  if (!user) redirect('/login');
-  if (!user.roles.some((r) => roles.includes(r))) redirect('/login?denied=1');
+  if (!user) redirect(loginPath);
+  if (!user.roles.some((r) => roles.includes(r))) redirect(`${loginPath}?denied=1`);
   return user;
 }
 

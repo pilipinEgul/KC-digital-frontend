@@ -5,6 +5,8 @@ import {
   applyToVacancy,
   createVacancy,
   setVacancyStatus,
+  type Answer,
+  type CustomField,
 } from '@/lib/server/vacancies';
 
 export async function createVacancyAction(payload: {
@@ -14,6 +16,7 @@ export async function createVacancyAction(payload: {
   employment_type?: string;
   description: string;
   requirements?: string;
+  custom_fields?: CustomField[];
 }) {
   if (!payload.title?.trim() || !payload.description?.trim()) {
     return { ok: false as const, error: 'Title and description are required.' };
@@ -50,6 +53,7 @@ export async function applyVacancyAction(
     expected_salary?: string;
     available_from?: string;
     message?: string;
+    answers?: Answer[];
   },
 ) {
   if (!payload.name?.trim() || !payload.email?.includes('@')) {

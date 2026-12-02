@@ -10,6 +10,7 @@ import {
   Users,
   ExternalLink,
   BriefcaseBusiness,
+  X,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -17,8 +18,10 @@ import { Field } from '@/components/ui/field';
 import { Textarea } from '@/components/ui/textarea';
 import { Modal } from '@/components/ui/modal';
 import { createVacancyAction, toggleVacancyAction } from '@/lib/actions/vacancies';
-import type { Vacancy } from '@/lib/server/vacancies';
+import type { CustomField, Vacancy } from '@/lib/server/vacancies';
 import { cn } from '@/lib/utils';
+
+const blankField = (): CustomField => ({ label: '', type: 'text', required: false });
 
 /** Control-center hiring console: create vacancies (generates the shareable
  *  /careers/{slug} link), copy links, and open/close positions. */
@@ -29,6 +32,11 @@ export function HiringManager({ initial, live }: { initial: Vacancy[]; live: boo
   const [error, setError] = React.useState<string | null>(null);
   const [copied, setCopied] = React.useState<string | null>(null);
   const [justCreated, setJustCreated] = React.useState<Vacancy | null>(null);
+  /** Google-Forms-style extra questions for the application form. */
+  const [customFields, setCustomFields] = React.useState<CustomField[]>([]);
+
+  const patchField = (i: number, patch: Partial<CustomField>) =>
+    setCustomFields((prev) => prev.map((f, idx) => (idx === i ? { ...f, ...patch } : f)));
 
   const linkFor = (slug: string) =>
     `${typeof window !== 'undefined' ? window.location.origin : ''}/careers/${slug}`;
@@ -51,6 +59,7 @@ export function HiringManager({ initial, live }: { initial: Vacancy[]; live: boo
       employment_type: String(fd.get('type') ?? '') || undefined,
       description: String(fd.get('description') ?? ''),
       requirements: String(fd.get('requirements') ?? '') || undefined,
+      custom_fields: customFields.filter((f) => f.label.trim() !== ''),
     });
     setSending(false);
     if (!res.ok || !res.vacancy) {
@@ -59,6 +68,7 @@ export function HiringManager({ initial, live }: { initial: Vacancy[]; live: boo
     }
     setVacancies((prev) => [{ ...res.vacancy!, applications_count: 0 }, ...prev]);
     setCreating(false);
+    setCustomFields([]);
     setJustCreated(res.vacancy);
   };
 
@@ -191,6 +201,64 @@ export function HiringManager({ initial, live }: { initial: Vacancy[]; live: boo
               placeholder={'1+ year experience\nStrong copywriting\nCanva skills'}
             />
           </Field>
+
+          {/* Google-Forms-style custom questions */}
+          <div className="space-y-2 rounded-xl border border-border bg-muted/30 p-3">
+            <div className="flex items-center justify-between">
+              <span className="text-sm font-medium">Extra questions on the apply form</span>
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={() => setCustomFields((prev) => [...prev, blankField()])}
+              >
+                <Plus /> Add question
+              </Button>
+            </div>
+            {customFields.length === 0 && (
+              <p className="text-xs text-muted-foreground">
+                e.g. add an &ldquo;Address&rdquo; field and applicants will be asked for it.
+              </p>
+            )}
+            {customFields.map((f, i) => (
+              <div key={i} className="flex flex-wrap items-center gap-2">
+                <Input
+                  aria-label={`Question ${i + 1} label`}
+                  placeholder="e.g. Address"
+                  value={f.label}
+                  onChange={(e) => patchField(i, { label: e.target.value })}
+                  className="h-9 min-w-40 flex-1"
+                />
+                <select
+                  aria-label={`Question ${i + 1} type`}
+                  value={f.type}
+                  onChange={(e) => patchField(i, { type: e.target.value as CustomField['type'] })}
+                  className="h-9 rounded-lg border border-input bg-background px-2 text-xs outline-none"
+                >
+                  <option value="text">Short answer</option>
+                  <option value="textarea">Paragraph</option>
+                </select>
+                <label className="flex items-center gap-1.5 text-xs text-muted-foreground">
+                  <input
+                    type="checkbox"
+                    checked={f.required}
+                    onChange={(e) => patchField(i, { required: e.target.checked })}
+                    className="size-3.5 accent-[var(--tw-prose-links,#06b6d4)]"
+                  />
+                  Required
+                </label>
+                <button
+                  type="button"
+                  aria-label={`Remove question ${i + 1}`}
+                  onClick={() => setCustomFields((prev) => prev.filter((_, idx) => idx !== i))}
+                  className="grid size-8 place-items-center rounded-full text-muted-foreground hover:bg-muted hover:text-red-400"
+                >
+                  <X className="size-4" />
+                </button>
+              </div>
+            ))}
+          </div>
+
           <div className="flex justify-end gap-2 pt-2">
             <Button type="button" variant="ghost" onClick={() => setCreating(false)}>
               Cancel

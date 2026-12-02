@@ -7,6 +7,7 @@ import { Input } from '@/components/ui/input';
 import { Field } from '@/components/ui/field';
 import { Textarea } from '@/components/ui/textarea';
 import { applyVacancyAction } from '@/lib/actions/vacancies';
+import type { CustomField } from '@/lib/server/vacancies';
 
 const EXPERIENCE_LEVELS = [
   'Less than 1 year',
@@ -18,8 +19,15 @@ const EXPERIENCE_LEVELS = [
 const selectClass =
   'h-11 w-full rounded-xl border border-input bg-background px-3 text-sm outline-none transition-colors focus:border-brand focus:ring-2 focus:ring-ring';
 
-/** KC's native application form — every submission lands in Postgres. */
-export function ApplyForm({ slug }: { slug: string }) {
+/** KC's native application form — every submission lands in Postgres.
+ *  `customFields` renders the vacancy's admin-defined extra questions. */
+export function ApplyForm({
+  slug,
+  customFields = [],
+}: {
+  slug: string;
+  customFields?: CustomField[];
+}) {
   const [sending, setSending] = React.useState(false);
   const [done, setDone] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
@@ -41,6 +49,10 @@ export function ApplyForm({ slug }: { slug: string }) {
       expected_salary: String(fd.get('salary') ?? '') || undefined,
       available_from: String(fd.get('available') ?? '') || undefined,
       message: String(fd.get('message') ?? '') || undefined,
+      answers: customFields.map((f, i) => ({
+        label: f.label,
+        value: String(fd.get(`custom_${i}`) ?? ''),
+      })),
     });
     setSending(false);
     if (!res.ok) {
@@ -117,6 +129,33 @@ export function ApplyForm({ slug }: { slug: string }) {
           <Input id="ap-available" name="available" type="date" />
         </Field>
       </div>
+
+      {customFields.length > 0 && (
+        <div className="space-y-4 rounded-2xl border border-border/60 bg-muted/30 p-4">
+          <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+            Additional questions
+          </p>
+          {customFields.map((f, i) => (
+            <Field key={`${f.label}-${i}`} label={f.label} htmlFor={`ap-custom-${i}`}>
+              {f.type === 'textarea' ? (
+                <Textarea
+                  id={`ap-custom-${i}`}
+                  name={`custom_${i}`}
+                  required={f.required}
+                  placeholder="Your answer"
+                />
+              ) : (
+                <Input
+                  id={`ap-custom-${i}`}
+                  name={`custom_${i}`}
+                  required={f.required}
+                  placeholder="Your answer"
+                />
+              )}
+            </Field>
+          ))}
+        </div>
+      )}
 
       <Field label="Why should we hire you?" htmlFor="ap-message">
         <Textarea

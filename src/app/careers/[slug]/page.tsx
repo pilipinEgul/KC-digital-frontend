@@ -110,7 +110,7 @@ export default async function VacancyPage({ params }: { params: Promise<{ slug: 
                   We reply to every application within one week.
                 </p>
                 <div className="mt-6">
-                  <ApplyForm slug={vacancy.slug} />
+                  <ApplyForm slug={vacancy.slug} customFields={vacancy.custom_fields ?? []} />
                 </div>
               </div>
             )}

@@ -3,6 +3,17 @@ import 'server-only';
 const API_BASE = process.env.KC_API_URL ?? 'http://127.0.0.1:8000';
 const ADMIN_TOKEN = process.env.ADMIN_API_TOKEN ?? '';
 
+export interface CustomField {
+  label: string;
+  type: 'text' | 'textarea';
+  required: boolean;
+}
+
+export interface Answer {
+  label: string;
+  value: string;
+}
+
 export interface Vacancy {
   id: number;
   title: string;
@@ -13,6 +24,8 @@ export interface Vacancy {
   description: string;
   /** Newline-separated requirement lines. */
   requirements: string | null;
+  /** Admin-defined extra questions rendered on the apply form. */
+  custom_fields: CustomField[] | null;
   status: 'open' | 'closed';
   applications_count?: number;
   created_at?: string;
@@ -31,6 +44,7 @@ const demoVacancies: Vacancy[] = [
       'Own content calendars and daily storytelling for a portfolio of KC brand clients across Facebook, Instagram, and TikTok.',
     requirements:
       '1+ year social media management experience\nStrong copywriting in English & Filipino\nCanva / basic design skills\nComfortable with posting schedules & community management',
+    custom_fields: null,
     status: 'open',
   },
   {
@@ -44,6 +58,7 @@ const demoVacancies: Vacancy[] = [
       'Cut scroll-stopping short-form video for creator campaigns and client ads — hooks, captions, sound design.',
     requirements:
       'Portfolio of short-form edits\nCapCut / Premiere proficiency\nFast turnaround discipline',
+    custom_fields: null,
     status: 'open',
   },
 ];
@@ -128,6 +143,7 @@ export const createVacancy = (payload: {
   employment_type?: string;
   description: string;
   requirements?: string;
+  custom_fields?: CustomField[];
 }) => adminWrite('vacancies', 'POST', payload);
 
 export const setVacancyStatus = (slug: string, status: 'open' | 'closed') =>
@@ -147,6 +163,7 @@ export async function applyToVacancy(
     expected_salary?: string;
     available_from?: string;
     message?: string;
+    answers?: Answer[];
   },
 ): Promise<{ ok: boolean; error?: string }> {
   try {

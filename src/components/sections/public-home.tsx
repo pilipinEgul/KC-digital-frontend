@@ -25,6 +25,8 @@ import {
   useReducedMotion,
 } from 'framer-motion';
 import { CountUp } from '@/components/portal/count-up';
+import { BookingPanel } from '@/components/portal/discovery-call';
+import { Modal } from '@/components/ui/modal';
 import { PublicHeader } from '@/components/sections/public-header';
 import {
   Float,
@@ -40,6 +42,8 @@ import {
   Globe,
   Sparkles,
   ArrowUpRight,
+  ArrowRight,
+  CalendarCheck,
   Layers,
   ChevronDown,
 } from 'lucide-react';
@@ -352,6 +356,9 @@ export function PublicHome() {
   const [selectedVenture, setSelectedVenture] = React.useState<VentureName>('KC Digital');
   const activeVentureData = ventureStats[selectedVenture];
 
+  /* ── Booking modal — the homepage's priority CTA ── */
+  const [bookOpen, setBookOpen] = React.useState(false);
+
   /* ── Entrance parallax: hero layers stagger in when the preloader opens ── */
   const [entered, setEntered] = React.useState(false);
   const onReveal = React.useCallback(() => setEntered(true), []);
@@ -565,12 +572,14 @@ export function PublicHome() {
             className="mt-8 flex w-full flex-col items-center gap-5"
           >
             <div className="flex w-full max-w-xs flex-col items-stretch gap-3 sm:w-auto sm:max-w-none sm:flex-row sm:items-center sm:justify-center">
-              <Link
-                href="/contact"
-                className="rounded-full bg-gradient-to-r from-amber-400 to-orange-400 px-7 py-3 text-center text-sm font-bold text-[#22093A] shadow-lg shadow-amber-500/30 transition-all hover:-translate-y-0.5 hover:brightness-110"
+              <button
+                type="button"
+                onClick={() => setBookOpen(true)}
+                className="animate-glow-pulse inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-amber-400 to-orange-400 px-8 py-3.5 text-sm font-bold text-[#22093A] transition-all hover:-translate-y-0.5 hover:animate-none hover:brightness-110"
               >
-                Start a Campaign →
-              </Link>
+                <CalendarCheck className="size-4" /> Book a FREE discovery call
+                <ArrowRight className="size-4" />
+              </button>
               <Link
                 href="/companies"
                 className="rounded-full border border-white/30 bg-white/5 px-6 py-3 text-center text-sm font-semibold text-white backdrop-blur transition-all hover:border-white"
@@ -1234,12 +1243,14 @@ export function PublicHome() {
               </RiseBlur>
               <RiseBlur delay={0.24} className="flex flex-col items-center gap-5">
                 <div className="flex w-full max-w-xs flex-col items-stretch gap-3 sm:w-auto sm:max-w-none sm:flex-row sm:items-center sm:justify-center">
-                  <Link
-                    href="/contact"
-                    className="rounded-full bg-gradient-to-r from-amber-400 to-orange-400 px-7 py-3 text-center text-sm font-bold text-[#22093A] shadow-lg shadow-amber-500/30 transition-all hover:-translate-y-0.5 hover:brightness-110"
+                  <button
+                    type="button"
+                    onClick={() => setBookOpen(true)}
+                    className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-amber-400 to-orange-400 px-7 py-3 text-sm font-bold text-[#22093A] shadow-lg shadow-amber-500/30 transition-all hover:-translate-y-0.5 hover:brightness-110"
                   >
-                    Get a free quote →
-                  </Link>
+                    <CalendarCheck className="size-4" /> Book a free call
+                    <ArrowRight className="size-4" />
+                  </button>
                   <Link
                     href="/register"
                     className="rounded-full border border-white/30 px-6 py-3 text-center text-sm font-semibold text-white transition-all hover:border-white"
@@ -1255,6 +1266,17 @@ export function PublicHome() {
           </div>
         </ClipReveal>
       </motion.section>
+
+      {/* ════════ BOOKING MODAL — opened by the priority CTAs ════════ */}
+      <Modal
+        open={bookOpen}
+        onClose={() => setBookOpen(false)}
+        title="Book a discovery call"
+        bare
+        className="max-w-3xl p-0"
+      >
+        <BookingPanel source="homepage" />
+      </Modal>
     </div>
   );
 }

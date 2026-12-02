@@ -328,6 +328,26 @@
     box-shadow: 0 12px 40px -12px hsl(var(--brand) / 0.55);
   }
 
+  /* Gentle breathing glow for the priority booking CTA. */
+  @keyframes glow-pulse {
+    0%,
+    100% {
+      box-shadow: 0 8px 30px -8px rgba(245, 158, 11, 0.5);
+    }
+    50% {
+      box-shadow: 0 10px 44px -6px rgba(245, 158, 11, 0.85);
+    }
+  }
+  .animate-glow-pulse {
+    animation: glow-pulse 2.4s ease-in-out infinite;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .animate-glow-pulse {
+      animation: none;
+      box-shadow: 0 8px 30px -8px rgba(245, 158, 11, 0.5);
+    }
+  }
+
   .glass {
     background: hsl(var(--card) / 0.6);
     backdrop-filter: saturate(180%) blur(16px);

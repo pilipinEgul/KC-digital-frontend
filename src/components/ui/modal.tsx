@@ -16,12 +16,15 @@ export function Modal({
   title,
   children,
   className,
+  bare = false,
 }: {
   open: boolean;
   onClose: () => void;
   title: string;
   children: React.ReactNode;
   className?: string;
+  /** Edge-to-edge content: no header bar, floating close button instead. */
+  bare?: boolean;
 }) {
   const reduce = useReducedMotion();
   const [mounted, setMounted] = React.useState(false);
@@ -60,17 +63,28 @@ export function Modal({
           className,
         )}
       >
-        <div className="mb-5 flex items-center justify-between gap-4">
-          <h2 className="font-display text-lg font-extrabold tracking-tight">{title}</h2>
+        {bare ? (
           <button
             type="button"
             aria-label="Close"
             onClick={onClose}
-            className="grid size-8 shrink-0 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+            className="absolute right-3 top-3 z-20 grid size-8 place-items-center rounded-full bg-card/80 text-muted-foreground backdrop-blur transition-colors hover:bg-muted hover:text-foreground"
           >
             <X className="size-4" />
           </button>
-        </div>
+        ) : (
+          <div className="mb-5 flex items-center justify-between gap-4">
+            <h2 className="font-display text-lg font-extrabold tracking-tight">{title}</h2>
+            <button
+              type="button"
+              aria-label="Close"
+              onClick={onClose}
+              className="grid size-8 shrink-0 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+            >
+              <X className="size-4" />
+            </button>
+          </div>
+        )}
         {children}
       </motion.div>
     </div>,

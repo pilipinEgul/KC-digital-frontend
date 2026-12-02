@@ -1,0 +1,48 @@
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Lint · Typecheck · Build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run build
+
+  deploy:
+    name: Deploy to OVH VPS
+    needs: verify
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - name: Pull, build & restart on server
+        uses: appleboy/ssh-action@v1
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USER }}
+          password: ${{ secrets.VPS_PASSWORD }}
+          command_timeout: 15m
+          script: |
+            set -e
+            cd ~/kc-frontend
+            git pull --ff-only
+            npm ci --no-audit --no-fund
+            npx next build
+            pm2 restart kc-frontend
+            sleep 4
+            curl -sf -o /dev/null http://localhost:3000/ && echo "✓ kc-frontend healthy"

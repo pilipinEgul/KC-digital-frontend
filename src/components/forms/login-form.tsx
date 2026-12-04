@@ -21,9 +21,9 @@ export function LoginForm() {
   const [password, setPassword] = React.useState('');
 
   return (
-    <form action={formAction} className="space-y-5">
+    <form action={formAction} className="space-y-4">
       {state.error && (
-        <p className="rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-2.5 text-sm text-red-600 dark:text-red-400">
+        <p className="rounded-xl border border-red-500/30 bg-red-500/10 px-3 py-2 text-xs text-red-600 dark:text-red-400">
           {state.error}
         </p>
       )}
@@ -58,18 +58,19 @@ export function LoginForm() {
       {/* Quick-fill for the seeded demo accounts (password: "password"). */}
       <div>
         <div className="relative text-center">
-          <span className="relative z-10 bg-card px-3 text-xs uppercase tracking-wider text-muted-foreground">
+          <span className="relative z-10 bg-card px-3 text-[11px] uppercase tracking-wider text-muted-foreground">
             Quick sign-in
           </span>
           <span className="absolute inset-x-0 top-1/2 -z-0 h-px bg-border" aria-hidden />
         </div>
-        <div className="mt-4 flex flex-wrap justify-center gap-2">
+        <div className="mt-3 flex flex-wrap justify-center gap-1.5">
           {demoAccounts.map((a) => (
             <Button
               key={a.email}
               type="button"
               variant="outline"
               size="sm"
+              className="h-8 px-3 text-xs"
               onClick={() => {
                 setEmail(a.email);
                 setPassword('password');
@@ -79,9 +80,6 @@ export function LoginForm() {
             </Button>
           ))}
         </div>
-        <p className="mt-2 text-center text-xs text-muted-foreground">
-          Picks the account; press <span className="font-medium">Sign in</span> to continue.
-        </p>
       </div>
     </form>
   );

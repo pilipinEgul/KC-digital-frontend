@@ -21,7 +21,13 @@ const tabs = [
 export function MobileTabBar() {
   const pathname = usePathname();
 
-  if (pathname.startsWith('/portal') || pathname.startsWith('/control-center')) {
+  // Portals/admin have their own shell; auth screens are single-viewport.
+  if (
+    pathname.startsWith('/portal') ||
+    pathname.startsWith('/control-center') ||
+    pathname === '/login' ||
+    pathname === '/register'
+  ) {
     return null;
   }
 

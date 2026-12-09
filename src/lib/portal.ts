@@ -8,7 +8,6 @@
 export type PortalKind =
   | 'brand'
   | 'creator'
-  | 'admin'
   | 'employee'
   | 'opsadmin'
   | 'superadmin';
@@ -53,21 +52,6 @@ export const portals: Record<PortalKind, PortalConfig> = {
       { title: 'Profile', href: '/portal/creator/profile', icon: 'Settings' },
     ],
   },
-  admin: {
-    kind: 'admin',
-    label: 'Control Center',
-    basePath: '/control-center',
-    nav: [
-      { title: 'Overview', href: '/control-center', icon: 'LayoutDashboard' },
-      { title: 'Users', href: '/control-center/users', icon: 'Users' },
-      { title: 'Brands', href: '/control-center/brands', icon: 'Building2' },
-      { title: 'Creators', href: '/control-center/creators', icon: 'Sparkles' },
-      { title: 'Campaigns', href: '/control-center/campaigns', icon: 'Megaphone' },
-      { title: 'Announcements', href: '/control-center/announcements', icon: 'Megaphone' },
-      { title: 'Hiring', href: '/control-center/hiring', icon: 'Briefcase' },
-      { title: 'Activity Logs', href: '/control-center/activity', icon: 'ScrollText' },
-    ],
-  },
 
   // ── SAP-style role flows ──────────────────────────────────────
   employee: {
@@ -92,12 +76,20 @@ export const portals: Record<PortalKind, PortalConfig> = {
       { title: 'Overview', href: '/portal/admin', icon: 'LayoutDashboard' },
       { title: 'Sales & Loss', href: '/portal/admin/sales', icon: 'TrendingUp' },
       { title: 'Customers', href: '/portal/admin/customers', icon: 'Contact' },
+      { title: 'Bookings', href: '/portal/admin/bookings', icon: 'Clock' },
       { title: 'Partnerships', href: '/portal/admin/partnerships', icon: 'Handshake' },
       { title: 'Contracts', href: '/portal/admin/contracts', icon: 'FileSignature' },
       { title: 'Employees', href: '/portal/admin/employees', icon: 'Briefcase' },
       { title: 'Payroll', href: '/portal/admin/payroll', icon: 'Wallet' },
       { title: 'General Journal', href: '/portal/admin/journal', icon: 'BookOpen' },
+      // Platform operations (merged from the former Control Center).
+      { title: 'Brands', href: '/portal/admin/brands', icon: 'Building2' },
+      { title: 'Creators', href: '/portal/admin/creators', icon: 'Sparkles' },
+      { title: 'Campaigns', href: '/portal/admin/campaigns', icon: 'Megaphone' },
+      { title: 'Announcements', href: '/portal/admin/announcements', icon: 'Bell' },
+      { title: 'Hiring', href: '/portal/admin/hiring', icon: 'ClipboardCheck' },
       { title: 'User Management', href: '/portal/admin/users', icon: 'Users' },
+      { title: 'Activity Logs', href: '/portal/admin/activity', icon: 'Activity' },
       { title: 'Profile', href: '/portal/admin/profile', icon: 'Settings' },
     ],
   },

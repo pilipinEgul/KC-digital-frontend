@@ -10,7 +10,7 @@ export default async function HiringPage() {
   return (
     <>
       <PageHeader
-        eyebrow="/control-center/(panel)/hiring"
+        eyebrow="/portal/admin/hiring"
         title="Hiring"
         description="Open a vacancy, share its generated link, review applicants, and close it when filled."
       />

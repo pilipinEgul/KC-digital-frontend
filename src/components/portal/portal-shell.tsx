@@ -3,7 +3,7 @@
 import * as React from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Menu, X, LogOut, Terminal, Power } from 'lucide-react';
+import { Menu, X, LogOut, Power } from 'lucide-react';
 import type { PortalConfig, PortalKind } from '@/lib/portal';
 import { cn } from '@/lib/utils';
 import { Icon } from '@/components/icon';
@@ -21,7 +21,6 @@ import { logoutAction } from '@/lib/actions/auth';
  *   employee    → SAP Fiori, steel shell + Horizon blue launchpad
  *   opsadmin    → CEO executive, obsidian sidebar + gold ledger accent
  *   superadmin  → Platform governance, deep indigo slab + violet RBAC
- *   admin       → Control Center, obsidian dark-ops terminal + cyan mono
  */
 const THEME_CLASS: Record<PortalKind, string> = {
   brand: 'theme-brand',
@@ -29,7 +28,6 @@ const THEME_CLASS: Record<PortalKind, string> = {
   employee: 'theme-employee',
   opsadmin: 'theme-ceo',
   superadmin: 'theme-superadmin',
-  admin: 'theme-controlcenter dark',
 };
 
 interface Chrome {
@@ -263,38 +261,6 @@ const CHROME: Record<PortalKind, Chrome> = {
     logoutIcon: 'out',
   },
 
-  // ── Layer 3 · Control Center — Obsidian dark-ops terminal, cyan ────
-  admin: {
-    canvas: 'bg-[#09090B]',
-    sidebar: 'bg-[#0C0C0E] border-zinc-800 text-zinc-400',
-    sectionLabel: 'Route Group: (panel)',
-    sectionLabelCls: 'font-mono text-zinc-500',
-    navBase: 'rounded-lg px-3 py-2 text-xs font-mono border border-transparent',
-    navActive: 'bg-cyan-500/15 text-cyan-300 border-cyan-500/30 font-semibold',
-    navInactive: 'text-zinc-400 hover:bg-zinc-900 hover:text-zinc-200',
-    mono: true,
-    header: 'bg-[#0C0C0E] border-zinc-800 text-zinc-100',
-    headerTitleCls: 'font-mono text-white',
-    headerThemeToggle: false,
-    headerAccent: (
-      <span className="rounded border border-emerald-500/20 bg-emerald-500/10 px-2.5 py-1 font-mono text-[11px] text-emerald-400">
-        ● STREAMING AUDIT LOGS
-      </span>
-    ),
-    avatar: 'bg-cyan-500 text-zinc-950',
-    identity: (
-      <div className="px-1">
-        <div className="flex items-center gap-2 font-mono text-xs font-bold text-cyan-400">
-          <Terminal className="size-4" />
-          <span>CONTROL CENTER</span>
-        </div>
-        <div className="mt-0.5 font-mono text-[10px] text-zinc-500">Route Group: (panel)</div>
-      </div>
-    ),
-    logoutCls: 'font-mono text-zinc-400 hover:bg-zinc-900 hover:text-rose-400',
-    logoutLabel: 'Lock Session',
-    logoutIcon: 'power',
-  },
 };
 
 export function PortalShell({
@@ -374,7 +340,7 @@ export function PortalShell({
         )}
       >
         <div className="border-b border-inherit p-4">{chrome.identity}</div>
-        <div className="flex-1 overflow-y-auto p-3">
+        <div className="flex-1 overflow-y-auto p-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           <p
             className={cn(
               'mb-2 px-3 text-[10px] font-semibold uppercase tracking-wider',
@@ -418,7 +384,7 @@ export function PortalShell({
                 <X className="size-5" />
               </button>
             </div>
-            <div className="flex-1 overflow-y-auto">
+            <div className="flex-1 overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
               <NavLinks />
             </div>
             <div className="space-y-2 border-t border-inherit pt-3">

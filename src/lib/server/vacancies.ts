@@ -14,6 +14,26 @@ export interface Answer {
   value: string;
 }
 
+export type ApplicationStatus = 'new' | 'reviewing' | 'shortlisted' | 'hired' | 'rejected';
+
+export interface Application {
+  id: number;
+  name: string;
+  email: string;
+  phone: string | null;
+  location: string | null;
+  portfolio_url: string | null;
+  facebook_url: string | null;
+  resume_url: string | null;
+  experience: string | null;
+  expected_salary: string | null;
+  available_from: string | null;
+  message: string | null;
+  answers: Answer[] | null;
+  status: ApplicationStatus;
+  created_at: string;
+}
+
 export interface Vacancy {
   id: number;
   title: string;
@@ -148,6 +168,51 @@ export const createVacancy = (payload: {
 
 export const setVacancyStatus = (slug: string, status: 'open' | 'closed') =>
   adminWrite(`vacancies/${encodeURIComponent(slug)}`, 'PATCH', { status });
+
+/** Admin: list applications for a vacancy. */
+export async function adminListApplications(
+  slug: string,
+): Promise<{ applications: Application[]; error?: string }> {
+  try {
+    const res = await fetch(
+      `${API_BASE}/api/v1/admin/vacancies/${encodeURIComponent(slug)}/applications`,
+      {
+        headers: { ...json, 'X-Admin-Token': ADMIN_TOKEN },
+        cache: 'no-store',
+        signal: AbortSignal.timeout(8000),
+      },
+    );
+    if (!res.ok) throw new Error(String(res.status));
+    const body = (await res.json()) as { data: Application[] };
+    return { applications: body.data };
+  } catch {
+    return { applications: [], error: 'Could not load applicants (is the API running?).' };
+  }
+}
+
+/** Admin: move an application through the pipeline. */
+export async function setApplicationStatus(
+  slug: string,
+  id: number,
+  status: ApplicationStatus,
+): Promise<{ ok: boolean; error?: string }> {
+  try {
+    const res = await fetch(
+      `${API_BASE}/api/v1/admin/vacancies/${encodeURIComponent(slug)}/applications/${id}`,
+      {
+        method: 'PATCH',
+        headers: { ...json, 'X-Admin-Token': ADMIN_TOKEN },
+        body: JSON.stringify({ status }),
+        cache: 'no-store',
+        signal: AbortSignal.timeout(8000),
+      },
+    );
+    if (res.ok) return { ok: true };
+    return { ok: false, error: `Update failed (${res.status}).` };
+  } catch {
+    return { ok: false, error: 'The hiring API is unreachable right now.' };
+  }
+}
 
 export async function applyToVacancy(
   slug: string,

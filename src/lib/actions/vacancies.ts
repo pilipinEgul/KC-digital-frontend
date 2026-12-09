@@ -2,10 +2,13 @@
 
 import { revalidatePath } from 'next/cache';
 import {
+  adminListApplications,
   applyToVacancy,
   createVacancy,
+  setApplicationStatus,
   setVacancyStatus,
   type Answer,
+  type ApplicationStatus,
   type CustomField,
 } from '@/lib/server/vacancies';
 
@@ -24,7 +27,7 @@ export async function createVacancyAction(payload: {
   const res = await createVacancy(payload);
   if (res.ok) {
     revalidatePath('/careers');
-    revalidatePath('/control-center/hiring');
+    revalidatePath('/portal/admin/hiring');
   }
   return res;
 }
@@ -34,8 +37,22 @@ export async function toggleVacancyAction(slug: string, status: 'open' | 'closed
   if (res.ok) {
     revalidatePath('/careers');
     revalidatePath(`/careers/${slug}`);
-    revalidatePath('/control-center/hiring');
+    revalidatePath('/portal/admin/hiring');
   }
+  return res;
+}
+
+export async function listApplicationsAction(slug: string) {
+  return adminListApplications(slug);
+}
+
+export async function setApplicationStatusAction(
+  slug: string,
+  id: number,
+  status: ApplicationStatus,
+) {
+  const res = await setApplicationStatus(slug, id, status);
+  if (res.ok) revalidatePath('/portal/admin/hiring');
   return res;
 }
 

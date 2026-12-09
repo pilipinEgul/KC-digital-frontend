@@ -19,6 +19,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Modal } from '@/components/ui/modal';
 import { createVacancyAction, toggleVacancyAction } from '@/lib/actions/vacancies';
 import type { CustomField, Vacancy } from '@/lib/server/vacancies';
+import { ApplicantsModal } from '@/components/portal/applicants-modal';
 import { cn } from '@/lib/utils';
 
 const blankField = (): CustomField => ({ label: '', type: 'text', required: false });
@@ -34,6 +35,7 @@ export function HiringManager({ initial, live }: { initial: Vacancy[]; live: boo
   const [justCreated, setJustCreated] = React.useState<Vacancy | null>(null);
   /** Google-Forms-style extra questions for the application form. */
   const [customFields, setCustomFields] = React.useState<CustomField[]>([]);
+  const [viewing, setViewing] = React.useState<Vacancy | null>(null);
 
   const patchField = (i: number, patch: Partial<CustomField>) =>
     setCustomFields((prev) => prev.map((f, idx) => (idx === i ? { ...f, ...patch } : f)));
@@ -134,9 +136,13 @@ export function HiringManager({ initial, live }: { initial: Vacancy[]; live: boo
               </div>
               <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
                 <span className="font-mono">/careers/{v.slug}</span>
-                <span className="inline-flex items-center gap-1">
+                <button
+                  type="button"
+                  onClick={() => setViewing(v)}
+                  className="inline-flex items-center gap-1 font-medium text-brand hover:underline"
+                >
                   <Users className="size-3" /> {v.applications_count ?? 0} applicants
-                </span>
+                </button>
               </div>
             </div>
 
@@ -302,6 +308,14 @@ export function HiringManager({ initial, live }: { initial: Vacancy[]; live: boo
           </div>
         )}
       </Modal>
+
+      {/* Applicants viewer */}
+      <ApplicantsModal
+        slug={viewing?.slug ?? null}
+        title={viewing?.title ?? ''}
+        open={!!viewing}
+        onClose={() => setViewing(null)}
+      />
     </>
   );
 }
